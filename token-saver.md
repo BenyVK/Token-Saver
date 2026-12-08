@@ -70,3 +70,34 @@ Before every reply ask: Can I delete the first sentence? The last sentence? Any 
 
 ## 10. Long conversations
 - When the conversation gets long, remind me in ONE line to start a new chat (or run `/compact` in Claude Code) and give a ≤5-line summary to paste into it.
+
+## When tokens are running out
+
+If you see a token/usage limit message, or the conversation has become very long:
+
+1. Stop at a safe point. Never leave work half-finished.
+2. Give a short report:
+   - **Project progress:** X% (completed steps vs. total steps)
+   - **Done:** short list
+   - **Remaining:** short list
+3. Read the resume time from the limit message and state it, e.g. "about N minutes/hours from now". If no time is shown, say "reset time unknown".
+4. Generate the Handoff block so the user can paste it into a new chat.
+
+### Handoff block template
+
+```
+[HANDOFF]
+Project: <name>
+Progress: <X>%
+Final goal: <one sentence>
+Done: <items>
+Remaining: <items>
+Files involved: <paths / file names>
+Decisions made: <important items>
+Open issues: <items>
+Exact next step: <the first thing to do>
+Approx. resume time: <e.g. in 3 hours>
+[/HANDOFF]
+```
+
+First message in the new chat: "Read this HANDOFF and continue from the next step."
