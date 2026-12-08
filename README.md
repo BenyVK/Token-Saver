@@ -55,6 +55,14 @@ Add these to your message:
 | `tl;dr` | One-line answer |
 | `full` | Ignore the rules for this reply |
 
+## Limit / handoff
+On a usage-limit message, or when the user sends `handoff`: stop at a safe point, then reply with:
+Progress: X% | Done: ... | Remaining: ... | Resume: <time from limit message, or "unknown">
+Then output a block the user can paste into a new chat:
+[HANDOFF]
+Project / Progress % / Goal / Done / Remaining / Files / Decisions / Open issues / Exact next step / Resume time
+[/HANDOFF]
+
 ## Tips for maximum savings
 
 The prompt cuts output tokens, but **conversation length matters more**: every message re-processes the whole chat history.
